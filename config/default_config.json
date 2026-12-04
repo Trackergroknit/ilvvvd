@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "llm": {
+    "model": "claude-sonnet-4-5",
+    "temperature": 0.2,
+    "max_tokens": 8192,
+    "timeout_seconds": 60,
+    "retries": 3
+  },
+  "features": {
+    "astrophotography": true,
+    "light_pollution_estimation": true,
+    "target_visibility": true,
+    "moon_phase": true,
+    "observation_logging": true,
+    "structured_output": true
+  },
+  "defaults": {
+    "observer_latitude": 40.0,
+    "observer_longitude": -105.0,
+    "timezone": "America/Denver",
+    "min_altitude_degrees": 30.0,
+    "bortle_class": 5,
+    "seeing_scale": "III"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json"
+  },
+  "guardrails": {
+    "disclaimer_required": true,
+    "uncertainty_reporting": true,
+    "professional_referral": true
+  }
+}

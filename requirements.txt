@@ -1,0 +1,8 @@
+# Amateur Astronomy Observation Planning Advisor - runtime dependencies
+#
+# The skill is written to run on the Python standard library alone.
+# The only optional dependency is `jsonschema`, used for stricter JSON-Schema
+# validation. When it is absent, a bundled fallback validator enforces the same
+# constraints, so the skill never hard-fails.
+
+jsonschema>=4.0.0  # optional: stricter schema validation (bundled fallback otherwise)

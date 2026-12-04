@@ -1,0 +1,16 @@
+{
+  "date": "2026-08-11T04:00:00",
+  "observer": {"latitude": 40.0, "longitude": -105.0, "timezone": "America/Denver", "experience_level": "intermediate"},
+  "site": {"bortle_class": 4},
+  "conditions": {"seeing": "III", "transparency": "good"},
+  "min_altitude_degrees": 30,
+  "targets": [
+    {"name": "M57 Ring Nebula", "type": "planetary_nebula", "constellation": "Lyra", "ra_hours": 18.8836, "dec_degrees": 33.0292, "apparent_magnitude": 8.8, "angular_size": "1.4x1.0 arcmin", "recommended_magnification": "150-250x", "recommended_filter": "OIII / UHC", "observation_notes": "Central star challenging."},
+    {"name": "M13 Hercules Cluster", "type": "globular_cluster", "constellation": "Hercules", "ra_hours": 16.6946, "dec_degrees": 36.4603, "apparent_magnitude": 5.8, "angular_size": "20 arcmin", "recommended_magnification": "100-200x", "recommended_filter": "none", "observation_notes": "Resolves to the core."},
+    {"name": "M27 Dumbbell Nebula", "type": "planetary_nebula", "constellation": "Vulpecula", "ra_hours": 19.9958, "dec_degrees": 22.7211, "apparent_magnitude": 7.4, "angular_size": "8x5.7 arcmin", "recommended_magnification": "80-150x", "recommended_filter": "UHC / OIII", "observation_notes": "Apple-core shape visible."}
+  ],
+  "equipment": {
+    "telescope": {"optical_type": "reflector", "aperture_mm": 203, "focal_length_mm": 1200, "mount_type": "dobsonian", "rationale": "Large aperture per dollar; good for deep-sky at a dark site."},
+    "eyepieces": []
+  }
+}

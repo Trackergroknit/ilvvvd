@@ -1,0 +1,70 @@
+{
+  "skill_name": "amateur-astronomy-observation-advisor",
+  "evals": [
+    {
+      "id": 1,
+      "name": "deep-sky-session-plan",
+      "prompt": "I'm in Boulder, CO (lat 40, lon -105) and want to observe on the night of 2026-08-11 with an 8-inch Dobsonian (203mm aperture, 1200mm focal length). My site is a rural/suburban transition (Bortle 4), seeing is moderate. Plan a deep-sky session: pick targets, give magnifications, and a timeline.",
+      "expected_output": "A structured observation session plan (observation_plan.schema.json) that ranks targets by observability and moon phase, gives each target max altitude and recommended magnification/filter, builds a transit-ordered timeline, and applies the Antoniadi seeing + Bortle + four-axis target-selection methodologies with a disclaimer.",
+      "expectations": [
+        "Output is a JSON object conforming to observation_plan.schema.json with meta.validation.valid true",
+        "Targets are ranked and each has max_altitude_degrees and recommended_magnification",
+        "The Moon phase and illumination are computed and reported",
+        "The Antoniadi seeing scale and Bortle Dark-Sky Scale are named in the reasoning",
+        "A safety_and_disclaimer string is present"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "telescope-buying-advice",
+      "prompt": "I have about $800 and want to start astrophotography of galaxies and nebulae from my backyard in the suburbs (NELM around 5.3). What telescope and mount should I get, and what eyepieces? Show me the trade-offs.",
+      "expected_output": "An equipment recommendation (equipment_recommendation.schema.json) using a weighted MCDA model with named weights, comparing at least two candidates with scores, a top recommendation with rationale, an eyepiece strategy, and a disclaimer noting suburban light pollution and imaging demands.",
+      "expectations": [
+        "Output uses a weighted MCDA model and states the weights",
+        "At least two candidate telescopes are compared with 0-100 scores",
+        "An eyepiece strategy is given and exit-pupil reasoning is present",
+        "The Bortle class for NELM 5.3 is identified and informs the recommendation",
+        "A disclaimer is present"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "astrophotography-stacking-plan",
+      "prompt": "My DSLR has read noise 2.5e-, dark current 0.01e-/s. From my suburban site the sky background is about 80e-/s and my target (a bright nebula) gives ~5e-/s in the main scope. I can do 60s subs. How many subs do I need to reach SNR 50, and what's my total integration time? Should I use longer subs?",
+      "expected_output": "An astrophotography imaging plan reporting the noise regime (sky-limited), per-sub SNR, the number of subs and total integration time to reach SNR 50, the optimal sub length to swamp read noise, and calibration-frame guidance.",
+      "expectations": [
+        "Per-sub SNR and the N required for SNR 50 are computed numerically",
+        "Total integration time in hours is reported",
+        "The noise regime (sky/read/dark-limited) is identified",
+        "The swamp-the-read-noise rule / optimal sub length is discussed",
+        "Calibration frames (flats/darks/bias) are mentioned"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "seeing-and-bortle-assessment",
+      "prompt": "Tonight the stars are twinkling pretty strongly and I can just barely see mag 5.0 stars near the zenith. What's my seeing and Bortle class, and what kind of targets should I focus on?",
+      "expected_output": "An assessment mapping the description to an Antoniadi seeing class and the NELM 5.0 to a Bortle class, with the recommended max magnification and target-type guidance from both scales.",
+      "expectations": [
+        "An Antoniadi seeing class (likely IV) is identified from the description",
+        "A Bortle class (6 or 7 for NELM 5.0) is identified",
+        "Recommended max magnification for the seeing is given",
+        "Target-type guidance reflects both the seeing and the light pollution",
+        "The Antoniadi and Bortle methodologies are named"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "collimation-and-star-test",
+      "prompt": "My 10-inch Newtonian stars look soft and slightly flared at high power even on good nights. How do I check collimation and fix it, and how do I know if it's the optics vs the atmosphere?",
+      "expected_output": "Step-by-step Newtonian collimation, a star-test procedure with the diffraction-pattern signs for mis-collimation vs spherical aberration vs astigmatism, and a method to distinguish instrument issues from atmospheric seeing.",
+      "expectations": [
+        "A multi-step Newtonian collimation procedure is given",
+        "The star test describes inside/outside focus diffraction patterns",
+        "Coma/mis-collimation signs are distinguished from astigmatism and spherical aberration",
+        "A method to separate instrument error from seeing is given (test in good seeing)",
+        "Thermal equilibrium is mentioned before judging optics"
+      ]
+    }
+  ]
+}

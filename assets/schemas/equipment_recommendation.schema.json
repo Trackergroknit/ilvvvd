@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amateur-astronomy-observation-advisor/assets/schemas/equipment_recommendation.schema.json",
+  "title": "Equipment Recommendation",
+  "description": "Structured output for telescope and accessory selection recommendations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["primary_use", "candidates", "recommendation", "reasoning"],
+  "properties": {
+    "primary_use": { "type": "string", "enum": ["visual-planetary", "visual-deep-sky", "visual-general", "astrophotography-wide-field", "astrophotography-deep-sky", "astrophotography-planetary", "lunar-solar"] },
+    "budget_tier": { "type": "string", "enum": ["entry", "mid", "premium", "unspecified"] },
+    "portability_required": { "type": "boolean" },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["optical_type", "aperture_mm", "focal_length_mm", "score"],
+        "properties": {
+          "optical_type": { "type": "string", "enum": ["refractor", "reflector", "catadioptric"] },
+          "aperture_mm": { "type": "number", "minimum": 1 },
+          "focal_length_mm": { "type": "number", "minimum": 1 },
+          "focal_ratio": { "type": "number" },
+          "mount_type": { "type": "string", "enum": ["alt-az", "equatorial", "dobsonian", "goto-equatorial", "goto-alt-az"] },
+          "weight_kg": { "type": "number" },
+          "strengths": { "type": "array", "items": { "type": "string" } },
+          "weaknesses": { "type": "array", "items": { "type": "string" } },
+          "score": { "type": "number", "minimum": 0, "maximum": 100, "description": "Weighted MCDA score (higher is better)." }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["optical_type", "aperture_mm", "focal_length_mm"],
+      "properties": {
+        "optical_type": { "type": "string", "enum": ["refractor", "reflector", "catadioptric"] },
+        "aperture_mm": { "type": "number" },
+        "focal_length_mm": { "type": "number" },
+        "mount_type": { "type": "string" },
+        "rationale": { "type": "string" }
+      }
+    },
+    "eyepiece_strategy": { "type": "string" },
+    "reasoning": { "type": "string", "description": "Transparent description of the weighted MCDA methodology applied." },
+    "disclaimer": { "type": "string" }
+  }
+}

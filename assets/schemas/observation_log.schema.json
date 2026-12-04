@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amateur-astronomy-observation-advisor/assets/schemas/observation_log.schema.json",
+  "title": "Observation Log Entry",
+  "description": "Structured observation-log entry following AAVSO-style citizen-science logging methodology.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["date", "observer", "site", "conditions", "observations"],
+  "properties": {
+    "date": { "type": "string", "description": "Local observing date (YYYY-MM-DD)." },
+    "session_id": { "type": ["string", "null"] },
+    "observer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "experience_level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bortle_class"],
+      "properties": {
+        "name": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "bortle_class": { "type": "integer", "minimum": 1, "maximum": 9 }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seeing_scale"],
+      "properties": {
+        "seeing_scale": { "type": "string", "enum": ["I", "II", "III", "IV", "V"] },
+        "transparency": { "type": "string" },
+        "temperature_c": { "type": "number" },
+        "wind": { "type": "string" },
+        "moon_phase": { "type": "string" }
+      }
+    },
+    "equipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "telescope": { "type": "string" },
+        "aperture_mm": { "type": "number" },
+        "focal_length_mm": { "type": "number" },
+        "eyepieces": { "type": "array", "items": { "type": "string" } },
+        "filters": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "time_local"],
+        "properties": {
+          "target": { "type": "string" },
+          "type": { "type": "string" },
+          "time_local": { "type": "string" },
+          "magnification": { "type": "string" },
+          "filter": { "type": "string" },
+          "seeing_at_target": { "type": "string", "enum": ["I", "II", "III", "IV", "V"] },
+          "description": { "type": "string" },
+          "sketch_or_image": { "type": "string" },
+          "rating": { "type": "integer", "minimum": 1, "maximum": 5 }
+        }
+      }
+    },
+    "generated_at": { "type": ["string", "null"], "description": "ISO-8601 timestamp the log entry was created." },
+    "safety_and_disclaimer": { "type": ["string", "null"] },
+    "plan_id": { "type": ["string", "null"] },
+    "_validation": {
+      "type": "object",
+      "properties": {
+        "valid": { "type": "boolean" },
+        "backend": { "type": "string" },
+        "error": { "type": "string" }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

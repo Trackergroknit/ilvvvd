@@ -1,0 +1,12 @@
+{
+  "date": "2026-08-11",
+  "observer": {"name": "Test Observer", "experience_level": "intermediate"},
+  "site": {"name": "Boulder Backyard", "latitude": 40.0, "longitude": -105.0, "bortle_class": 5},
+  "conditions": {"seeing_scale": "III", "transparency": "good", "temperature_c": 18, "wind": "light", "moon_phase": "Waning Crescent"},
+  "equipment": {"telescope": "8-inch Dobsonian", "aperture_mm": 203, "focal_length_mm": 1200, "eyepieces": ["25mm", "14mm", "9mm"], "filters": ["UHC"]},
+  "observations": [
+    {"target": "M13", "type": "globular_cluster", "time_local": "22:30", "magnification": "171x", "filter": "none", "seeing_at_target": "III", "rating": 4, "description": "Resolved to core; chains of stars visible with averted vision."},
+    {"target": "M57", "type": "planetary_nebula", "time_local": "23:10", "magnification": "133x", "filter": "UHC", "seeing_at_target": "III", "rating": 5, "description": "Clear oval ring; UHC boosted contrast; central star not seen."}
+  ],
+  "notes": "First light after recollimation. Dew starting at 23:40."
+}

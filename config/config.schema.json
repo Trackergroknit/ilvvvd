@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://amateur-astronomy-observation-advisor/config/config.schema.json",
+  "title": "Astronomy Observation Advisor Configuration",
+  "description": "Type-safe configuration schema for the amateur-astronomy observation planning advisor skill. Governs environment variables, LLM parameters, feature flags, and domain-specific defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "llm", "features", "defaults"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the configuration schema in use.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "temperature", "max_tokens", "timeout_seconds", "retries"],
+      "description": "Parameters controlling LLM invocations made by the advisor.",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "Default model identifier used for advisory reasoning."
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Sampling temperature for deterministic-leaning advisory output."
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536,
+          "description": "Upper bound on generated tokens per response."
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 600,
+          "description": "Per-request timeout before a graceful fallback is triggered."
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Number of retry attempts with exponential backoff on transient failure."
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["astrophotography", "light_pollution_estimation", "target_visibility", "moon_phase", "observation_logging", "structured_output"],
+      "description": "System-wide feature flags toggling advisory capabilities.",
+      "properties": {
+        "astrophotography": { "type": "boolean" },
+        "light_pollution_estimation": { "type": "boolean" },
+        "target_visibility": { "type": "boolean" },
+        "moon_phase": { "type": "boolean" },
+        "observation_logging": { "type": "boolean" },
+        "structured_output": { "type": "boolean" }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observer_latitude", "observer_longitude", "timezone", "min_altitude_degrees", "bortle_class", "seeing_scale"],
+      "description": "Domain defaults assumed when the user does not supply values.",
+      "properties": {
+        "observer_latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Default observer latitude in decimal degrees (north positive)."
+        },
+        "observer_longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Default observer longitude in decimal degrees (east positive)."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone name for local civil-time reporting."
+        },
+        "min_altitude_degrees": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90,
+          "description": "Minimum altitude above horizon for a target to be considered observable."
+        },
+        "bortle_class": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9,
+          "description": "Default Bortle Dark-Sky Scale class (1 = darkest, 9 = inner city)."
+        },
+        "seeing_scale": {
+          "type": "string",
+          "enum": ["I", "II", "III", "IV", "V"],
+          "description": "Default Antoniadi seeing scale class."
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "format"],
+      "description": "Structured logging configuration.",
+      "properties": {
+        "level": { "type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR"] },
+        "format": { "type": "string", "enum": ["json", "text"] }
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disclaimer_required", "uncertainty_reporting", "professional_referral"],
+      "description": "Guardrail switches enforcing domain-appropriate honesty and disclaimers.",
+      "properties": {
+        "disclaimer_required": { "type": "boolean" },
+        "uncertainty_reporting": { "type": "boolean" },
+        "professional_referral": { "type": "boolean" }
+      }
+    }
+  }
+}
